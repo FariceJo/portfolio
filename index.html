@@ -1,508 +1,525 @@
 <!doctype html>
 <html lang="ru">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Анастасия Ярош — AI-автоматизация бизнес-процессов</title>
-<meta name="description" content="Анастасия Ярош — автоматизация бизнес-процессов с помощью AI: AI-агенты, боты, интеграции и пайплайны данных.">
-<meta property="og:title" content="Анастасия Ярош — AI-агенты и автоматизация процессов">
-<meta property="og:description" content="AI-агенты, боты, интеграции и пайплайны данных для бизнес-процессов.">
-<meta property="og:image" content="https://yarosh-anastasia.ru/photo.jpg">
-<meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f3d36'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='28' fill='%23f3efe6' text-anchor='middle'%3EAЯ%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<style>
-:root{
-  --bg:#f6f3ec; --surface:#fffdf8; --ink:#1b1f1d; --muted:#5d655f; --line:#e3ded2;
-  --accent:#1f3d36; --accent-2:#2f6b5b; --chip:#e9efe9; --on-accent:#f6f3ec;
-}
-@media (prefers-color-scheme: dark){
-  :root{
-    --bg:#121614; --surface:#1a1f1c; --ink:#ecebe5; --muted:#a2aaa4; --line:#2a312d;
-    --accent:#9ccbb8; --accent-2:#7fb8a3; --chip:#223029; --on-accent:#10201b;
-  }
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Manrope,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
-a{color:inherit}
-.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
-
-/* nav */
-.nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
-.logo{font-weight:800;text-decoration:none;letter-spacing:-.01em}
-.nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;font-size:15px;color:var(--muted)}
-.nav ul a{text-decoration:none}
-.nav ul a:hover{color:var(--ink)}
-
-/* hero */
-.hero{padding:72px 0 56px}
-.hero .wrap{display:grid;grid-template-columns:1.35fr 1fr;gap:56px;align-items:center}
-.eyebrow{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-2);margin-bottom:14px}
-h1{font-size:clamp(40px,6vw,68px);line-height:1.02;letter-spacing:-.03em;margin:0 0 20px;font-weight:800}
-.lead{font-size:19px;color:var(--muted);max-width:560px;margin:0 0 28px}
-.actions{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:28px}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;border:1.5px solid var(--accent);transition:transform .15s}
-.btn:hover{transform:translateY(-1px)}
-.btn.primary{background:var(--accent);color:var(--on-accent)}
-.contacts{display:flex;flex-wrap:wrap;gap:10px}
-.contacts a{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-size:14px;text-decoration:none;color:var(--muted)}
-.contacts a:hover{color:var(--ink);border-color:var(--accent-2)}
-.contacts svg{width:16px;height:16px;fill:currentColor}
-.photo{position:relative;justify-self:end;width:100%;max-width:380px}
-.photo img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-position:50% 30%;object-fit:cover;border-radius:28px}
-.photo::before{content:"";position:absolute;inset:18px -18px -18px 18px;border-radius:28px;background:var(--accent);opacity:.12;z-index:-1}
-
-/* stats */
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:8px}
-.stat{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px 22px}
-.stat b{display:block;font-size:30px;letter-spacing:-.02em;color:var(--accent)}
-.stat span{font-size:14px;color:var(--muted)}
-
-/* sections */
-section{padding:56px 0}
-.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:24px;margin-bottom:28px;flex-wrap:wrap}
-h2{font-size:clamp(28px,4vw,40px);letter-spacing:-.02em;margin:0;line-height:1.1}
-.sec-note{color:var(--muted);max-width:520px;margin:0;font-size:15px}
-h3{font-size:19px;margin:0 0 8px;letter-spacing:-.01em}
-
-.timeline{display:grid;gap:14px}
-.job{display:grid;grid-template-columns:220px 1fr;gap:24px;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:26px 28px}
-.job .co{font-weight:800;font-size:20px}
-.job .role{color:var(--accent-2);font-weight:600;font-size:14px}
-.job p{margin:0;color:var(--muted)}
-
-.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:26px 28px}
-.card p{margin:0;color:var(--muted);font-size:16px}
-.card .num{font-size:13px;font-weight:700;color:var(--accent-2);letter-spacing:.06em;margin-bottom:10px;display:block}
-.hl{background:var(--chip);color:var(--ink);padding:1px 6px;border-radius:6px;font-weight:600}
-
-.skills{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.skills ul{list-style:none;margin:0;padding:0;display:grid;gap:14px}
-.skills li{font-size:15.5px;color:var(--muted);padding-left:16px;border-left:2px solid var(--line)}
-.skills li b{color:var(--ink);display:block;font-size:16px}
-
-.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.tool{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px}
-.tool h3{font-size:17px}
-.tool p{margin:0;color:var(--muted);font-size:15px}
-
-.edu{display:grid;grid-template-columns:2fr 1fr;gap:16px}
-.chips{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:0;padding:0}
-.chips li{background:var(--chip);border-radius:12px;padding:10px 14px;font-size:15px}
-.chips li.main{background:var(--accent);color:var(--on-accent);font-weight:700}
-.langs{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.langs li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:10px}
-.langs li span{color:var(--muted)}
-
-.bio{display:grid;grid-template-columns:1fr 1.6fr;gap:48px;align-items:start}
-.bio p{margin:0 0 16px;color:var(--muted)}
-.bio blockquote{margin:0;font-size:24px;line-height:1.35;font-weight:700;letter-spacing:-.01em;color:var(--accent)}
-
-.cta{background:var(--accent);color:var(--on-accent);border-radius:28px;padding:48px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;margin:24px 0 56px}
-.cta h2{color:var(--on-accent)}
-.cta p{margin:8px 0 0;opacity:.8}
-.cta .btn{background:var(--on-accent);color:var(--accent);border-color:var(--on-accent)}
-
-footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);font-size:14px}
-
-@media (max-width:900px){
-  .nav ul{display:none}
-  .hero{padding:40px 0 32px}
-  .hero .wrap{grid-template-columns:1fr;gap:32px}
-  .photo{justify-self:start;max-width:220px;order:-1}
-  .job{grid-template-columns:1fr;gap:8px}
-  .cards,.skills,.edu,.bio{grid-template-columns:1fr}
-  .tools{grid-template-columns:1fr 1fr}
-  .bio{gap:24px}
-}
-@media (max-width:560px){
-  .wrap{padding:0 16px}
-  body{font-size:16px}
-  .stats{grid-template-columns:1fr}
-  .tools{grid-template-columns:1fr}
-  .card,.job{padding:22px}
-  .cta{padding:32px 24px}
-  section{padding:40px 0}
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Анастасия Ярош — AI-агенты и автоматизация</title>
+  <meta name="description" content="Анастасия Ярош. Нахожу узкие места в работе отделов, сама собираю AI-агентов и автоматизации и довожу проекты до запуска.">
+  <meta property="og:title" content="Анастасия Ярош — AI-агенты и автоматизация">
+  <meta property="og:description" content="Четыре проекта Анастасии Ярош: AI-координатор запусков, AI-агент поддержки, антифрод и сверка данных.">
+  <meta property="og:image" content="https://yarosh-anastasia.ru/photo.jpg">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23286044'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='28' fill='%23ffffff' text-anchor='middle'%3EАЯ%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+:root {
+  color-scheme: light;
+  --canvas: #fcfdfb;
+  --surface: #f2f6f0;
+  --ink: #1d2921;
+  --muted: #4a5c50;
+  --line: #cbd9ce;
+  --accent: #286044;
+  --action-text: #ffffff;
+  --feature: #e4efe5;
+  --feature-line: #b6cbbb;
+  --wrap: 1184px;
+  --gutter: clamp(20px, 5vw, 72px);
 }
 
-/* cases */
-.cases{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.case{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:28px;display:flex;flex-direction:column;gap:18px}
-.case.featured{grid-column:1/-1;border-color:color-mix(in srgb,var(--accent) 35%,var(--line))}
-.case.featured .case-body{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-.case-head h3{font-size:22px;margin:6px 0 0}
-.tag{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-2)}
-.case-body{display:grid;gap:14px}
-.cb p b{color:var(--ink)}
-.cb p{margin:0;color:var(--muted);font-size:15.5px}
-.cl{display:block;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);margin-bottom:4px}
-.stack{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:auto 0 0;padding:0}
-.stack li{font-size:13px;padding:5px 10px;border-radius:8px;background:var(--chip);color:var(--ink)}
-.mini{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-.mini-item{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px}
-.mini-item b{display:block;font-size:16.5px;margin-bottom:6px}
-.mini-item p{margin:0;color:var(--muted);font-size:15px}
-@media (max-width:900px){.cases{grid-template-columns:1fr}.case.featured .case-body{grid-template-columns:1fr}.mini{grid-template-columns:1fr 1fr}}
-@media (max-width:560px){.mini{grid-template-columns:1fr}.case{padding:22px}}
+* { box-sizing: border-box; }
 
-.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;counter-reset:st}
-.steps li{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;counter-increment:st}
-.steps li::before{content:counter(st,decimal-leading-zero);display:block;font-size:13px;font-weight:800;color:var(--accent-2);margin-bottom:8px}
-.steps b{display:block;font-size:16.5px;margin-bottom:4px}
-.steps span{color:var(--muted);font-size:15px}
-.stack-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.sg{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px}
-.sg .cl{margin-bottom:10px}
-@media (max-width:900px){.steps,.stack-grid{grid-template-columns:1fr 1fr}}
-@media (max-width:560px){.steps,.stack-grid{grid-template-columns:1fr}}
+html { scroll-padding-top: 20px; }
 
-.case.featured .case-body.quad{grid-template-columns:repeat(2,1fr);gap:20px 28px}
-.case-result{display:grid;grid-template-columns:1.3fr 1fr;gap:28px;padding:20px 22px;border-radius:16px;background:var(--chip)}
-.case-result p{margin:0;font-size:15.5px}
-.roadmap{margin:0;padding-left:18px;font-size:15px;color:var(--muted);display:grid;gap:4px}
-@media (max-width:900px){.case.featured .case-body.quad,.case-result{grid-template-columns:1fr}}
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--ink);
+  font: 500 1rem/1.65 "Manrope", "Avenir Next", system-ui, sans-serif;
+}
 
-.case-result{grid-template-columns:1fr!important}
-.case-next{padding:18px 22px;border-radius:16px;border:1px dashed color-mix(in srgb,var(--accent) 40%,var(--line))}
-.case-next .roadmap{margin-top:6px}
+a { color: inherit; text-underline-offset: .24em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
+::selection { color: var(--action-text); background: var(--accent); }
 
-.kb-card{background:color-mix(in srgb,var(--accent) 6%,var(--surface))}
-.case-kb{padding:18px 22px;border-radius:16px;background:color-mix(in srgb,var(--accent) 7%,var(--surface));border:1px solid color-mix(in srgb,var(--accent) 20%,var(--line))}
-.case-kb p{margin:0;color:var(--muted);font-size:15.5px}
-.cases>.case:not(.featured):last-child:nth-child(odd){grid-column:1/-1}
-.dir{margin:0;padding-left:18px;display:grid;gap:6px;color:var(--muted);font-size:15.5px}
-.dir b{color:var(--ink)}
-.cases-note{margin:22px 0 0;color:var(--muted);font-size:15.5px;text-align:center}
-.period{font-size:14px;color:var(--muted);margin-top:4px}
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { font-weight: 800; line-height: 1.13; }
+h1, h2 { letter-spacing: -.038em; }
+h2 { font-size: clamp(2.2rem, 5.2vw, 4.65rem); text-wrap: balance; }
+h3 { font-size: 1.22rem; letter-spacing: -.022em; }
+p { max-width: 66ch; }
+.wrap { width: min(var(--wrap), 100% - 2 * var(--gutter)); margin-inline: auto; }
+.section { padding-block: clamp(58px, 8vw, 112px); }
+.section-title { margin-bottom: clamp(27px, 4vw, 52px); }
+
+.skip {
+  position: absolute;
+  z-index: 3;
+  inset: 12px auto auto 12px;
+  transform: translateY(-180%);
+  padding: 8px 14px;
+  background: var(--canvas);
+}
+.skip:focus { transform: none; }
+
+.site-nav { border-bottom: 1px solid var(--line); }
+.nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 22px; min-height: 69px; }
+.nav-inner a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+.nav-inner a:hover { text-decoration: underline; }
+.wordmark, .nav-contact { font-weight: 800; }
+.nav-contact { color: var(--accent); }
+.nav-links { display: flex; align-items: center; gap: clamp(14px, 3vw, 46px); list-style: none; margin: 0; padding: 0; color: var(--muted); }
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .69fr);
+  gap: clamp(34px, 7vw, 115px);
+  align-items: center;
+  padding-block: clamp(44px, 7vw, 90px);
+}
+
+.hero h1 { font-size: clamp(4.2rem, 8.25vw, 6rem); line-height: .96; }
+.hero-role { max-width: 28ch; margin-top: 26px; font-size: clamp(1.33rem, 2.45vw, 2rem); font-weight: 800; line-height: 1.24; letter-spacing: -.025em; }
+.hero-intro { max-width: 49ch; margin-top: 16px; color: var(--muted); font-size: clamp(.98rem, 1.3vw, 1.12rem); }
+.portrait-gallery { min-width: 0; margin: 0; padding: 5px clamp(25px, 4vw, 52px) 7px 0; }
+.portrait-stack { position: relative; isolation: isolate; aspect-ratio: 1 / 1.1; touch-action: pan-y pinch-zoom; }
+.portrait {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 56%;
+  border: 1px solid var(--feature-line);
+  border-radius: 14px;
+  background: var(--surface);
+  transform-origin: 60% 50%;
+  transition: transform 230ms ease-out;
+  pointer-events: none;
+}
+.portrait:not([data-depth="0"], [data-depth="1"], [data-depth="2"], [data-depth="3"]) { visibility: hidden; }
+.portrait[data-depth="0"] { z-index: 4; }
+.portrait[data-depth="0"]:not(:first-child) { object-fit: contain; }
+.portrait[data-depth="1"] { z-index: 3; transform: translateX(4%) rotate(3deg) scale(.96); }
+.portrait[data-depth="2"] { z-index: 2; transform: translateX(8%) rotate(6deg) scale(.91); }
+.portrait[data-depth="3"] { z-index: 1; transform: translateX(12%) rotate(9deg) scale(.86); }
+.portrait-gallery:is(:hover, :focus-within) .portrait[data-depth="1"] { transform: translateX(5%) rotate(4deg) scale(.96); }
+.portrait-gallery:is(:hover, :focus-within) .portrait[data-depth="2"] { transform: translateX(9%) rotate(8deg) scale(.91); }
+.portrait-gallery:is(:hover, :focus-within) .portrait[data-depth="3"] { transform: translateX(13%) rotate(12deg) scale(.86); }
+.portrait-controls {
+  position: absolute;
+  z-index: 5;
+  inset: auto auto 12px 50%;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  background: var(--canvas);
+  color: var(--ink);
+  transform: translateX(-50%);
+}
+.portrait-controls button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--feature);
+  color: var(--accent);
+  cursor: pointer;
+}
+.portrait-controls button:hover { background: var(--accent); color: var(--action-text); }
+.portrait-controls button::before { content: ""; width: 8px; height: 8px; border: solid currentColor; border-width: 0 2px 2px 0; }
+.portrait-prev::before { transform: translateX(2px) rotate(135deg); }
+.portrait-next::before { transform: translateX(-2px) rotate(-45deg); }
+.portrait-count { white-space: nowrap; font-size: .82rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (hover: hover) and (pointer: fine) {
+  .portrait-controls { opacity: 0; pointer-events: none; transition: opacity 160ms ease-out; }
+  .portrait-gallery:is(:hover, :focus-within) .portrait-controls { opacity: 1; pointer-events: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .portrait, .portrait-controls { transition: none; }
+}
+.actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 24px; margin-top: 28px; }
+.button { display: inline-flex; justify-content: center; align-items: center; min-height: 48px; padding: 10px 20px; border-radius: 8px; text-decoration: none; font-weight: 800; }
+.primary { color: var(--action-text); background: var(--accent); }
+.primary:hover { text-decoration: underline; }
+.primary:focus-visible { outline-color: var(--accent); }
+.text-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); font-weight: 800; }
+
+.work { padding-block: clamp(52px, 7vw, 86px); background: var(--surface); }
+
+.projects { border-top: 1px solid var(--line); }
+.project { border-bottom: 1px solid var(--line); }
+.project summary { display: grid; grid-template-columns: minmax(130px, .34fr) minmax(0, 1fr) 30px; align-items: baseline; gap: clamp(12px, 3vw, 44px); padding: 24px 4px; cursor: pointer; list-style: none; }
+.project summary::-webkit-details-marker { display: none; }
+.project summary:hover h3, .project[open] h3 { color: var(--accent); }
+.project-category { color: var(--muted); font-size: .9rem; }
+.project h3 { font-size: clamp(1.13rem, 2.3vw, 1.58rem); }
+.project-summary p { margin-top: 8px; color: var(--muted); }
+.project-toggle { justify-self: center; align-self: start; width: 12px; height: 12px; margin-top: 3px; border: solid var(--accent); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.project[open] .project-toggle { transform: translateY(6px) rotate(225deg); }
+.project-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 22px 40px; margin: 2px 4px 30px; padding: clamp(20px, 3vw, 36px); border-radius: 12px; background: var(--canvas); }
+.project-body h4 { margin: 0 0 7px; font-size: 1rem; line-height: 1.35; }
+.project-body p, .project-body ul { margin: 0; color: var(--muted); }
+.project-body ul { padding-inline-start: 1.2em; }
+.project-body .project-tools { grid-column: 1 / -1; padding-top: 16px; border-top: 1px solid var(--line); font-size: .9rem; }
+.project-tools b { color: var(--ink); }
+
+
+.experience, .about { background: var(--surface); }
+.experience-total { margin-top: 12px; color: var(--muted); }
+.jobs, .tool-groups { margin-top: clamp(27px, 4vw, 52px); }
+.job { display: grid; grid-template-columns: minmax(0, .57fr) minmax(0, 1fr); gap: 12px 40px; padding-block: 26px; border-top: 1px solid var(--line); }
+.job:last-child { border-bottom: 1px solid var(--line); }
+.job h3 { font-size: 1.52rem; }
+.role { margin-top: 5px; font-weight: 800; }
+.period, .job > p { color: var(--muted); }
+.period { margin-top: 3px; font-size: .92rem; }
+
+.tool-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(24px, 5vw, 72px); }
+.tool-groups > div { padding-block: 20px; border-top: 1px solid var(--line); }
+.tool-groups p { margin-top: 7px; color: var(--muted); }
+.tool-groups .tool-stack { margin-top: 9px; color: var(--accent); font-size: .9rem; font-weight: 800; }
+.about-grid { display: grid; grid-template-columns: minmax(0, .72fr) minmax(0, 1fr); gap: 20px 46px; }
+.bio p + p { margin-top: 16px; }
+.background-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.3fr) minmax(0, .95fr); gap: 25px clamp(18px, 3vw, 46px); margin-top: 42px; }
+.background-grid > div { padding-top: 19px; border-top: 1px solid var(--line); }
+.education-degree { margin-top: 12px; font-weight: 800; }
+.education-provider { display: block; color: var(--muted); font-size: .9rem; }
+.education-courses li { display: flex; flex-wrap: wrap; column-gap: .55em; align-items: baseline; }
+.education-courses span { font-size: .9rem; }
+.background-grid strong { color: var(--ink); }
+.plain-list { margin: 12px 0 0; padding: 0; list-style: none; color: var(--muted); }
+.plain-list li + li { margin-top: 5px; }
+
+.contact { padding-block: clamp(52px, 8vw, 97px); border-top: 1px solid var(--line); background: var(--feature); }
+.contact p { margin-top: 12px; color: var(--muted); }
+.contact-links { display: flex; flex-wrap: wrap; gap: 0 24px; margin-top: 17px; }
+.contact-links a { color: var(--accent); display: inline-flex; align-items: center; min-height: 44px; overflow-wrap: anywhere; font-weight: 800; }
+
+@media (max-width: 900px) {
+  .hero { gap: 30px; }
+  .hero h1 { font-size: clamp(3.1rem, 9.5vw, 5.5rem); }
+}
+
+@media (max-width: 650px) {
+  .nav-inner { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 8px; min-height: auto; padding-top: 3px; }
+  .wordmark { grid-column: 1 / -1; justify-self: start; }
+  .nav-links { gap: clamp(8px, 3vw, 14px); }
+  .nav-links, .nav-contact { font-size: .9rem; }
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 24px; padding-block: 31px 38px; }
+  .hero h1 { font-size: clamp(2.75rem, 11vw, 4.15rem); }
+  .hero h1 br { display: none; }
+  .hero-role { margin-top: 16px; }
+  .hero-intro, .actions { margin-top: 13px; }
+  .portrait-gallery { padding-inline-end: 36px; }
+  .portrait-stack { aspect-ratio: 1.15; }
+  .portrait { object-position: center 59%; }
+  .project summary { grid-template-columns: minmax(0, 1fr) 24px; gap: 5px 16px; padding: 17px 3px; }
+  .project-category { grid-column: 1; }
+  .project-summary { grid-column: 1; }
+  .project-toggle { grid-column: 2; grid-row: 2; }
+  .project-body, .job, .about-grid, .background-grid { grid-template-columns: minmax(0, 1fr); }
+  .job { gap: 8px; }
+  .tool-groups { grid-template-columns: 1fr; }
+}
 </style>
 </head>
 <body>
+  <a class="skip" href="#content">Перейти к содержанию</a>
+  <nav class="site-nav" aria-label="По странице">
+    <div class="wrap nav-inner">
+      <a class="wordmark" href="#top">Анастасия Ярош</a>
+      <ul class="nav-links">
+        <li><a href="#cases">Проекты</a></li>
+        <li><a href="#experience">Опыт</a></li>
+        <li><a href="#about">Обо мне</a></li>
+      </ul>
+      <a class="nav-contact" href="#contact">Контакты</a>
+    </div>
+  </nav>
 
-<nav class="nav">
-  <div class="wrap">
-    <a class="logo" href="#top">Анастасия Ярош</a>
-    <ul>
-      <li><a href="#stack">Стек</a></li>
-      <li><a href="#cases">Кейсы</a></li>
-      <li><a href="#approach">Как я работаю</a></li>
-      <li><a href="#experience">Опыт</a></li>
-      <li><a href="#about">Обо мне</a></li>
-    </ul>
-  </div>
-</nav>
-
-<header class="hero" id="top">
-  <div class="wrap">
-    <div>
-      <span class="eyebrow">LLM · AI-агенты · RAG · Автоматизация</span>
-      <h1>Анастасия Ярош</h1>
-      <p class="lead">Создаю AI-агентов и LLM-инструменты, которые работают в реальных процессах компании. Веду решение от разбора процесса до ежедневного использования — с интеграциями, контролем качества и человеком в контуре. Сильная техническая база в сочетании с опытом проектного менеджмента: понимаю, как устроен бизнес и его процессы изнутри, — и сама могу их автоматизировать.</p>
-      <div class="actions">
-        <a class="btn primary" href="#cases">Смотреть кейсы</a>
-        <a class="btn" href="https://t.me/faricejo" target="_blank" rel="noopener">Написать в Telegram</a>
+  <main id="content">
+    <header class="hero wrap" id="top">
+      <div class="hero-copy">
+        <h1>Анастасия<br> Ярош</h1>
+        <p class="hero-role">Нахожу узкие места в работе отделов и автоматизирую то, что отнимает время.</p>
+        <p class="hero-intro">Веду проекты от разбора процесса до запуска и сама собираю решения: AI-агентов, ботов и интеграции.</p>
+        <div class="actions">
+          <a class="button primary" href="#cases">Смотреть проекты</a>
+          <a class="text-link" href="https://t.me/faricejo" target="_blank" rel="noopener">Написать в Telegram</a>
+        </div>
       </div>
-      <div class="contacts">
-        <a href="tel:+79525666325"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>+7 952 566-63-25</a>
-        <a href="mailto:yaroshanastasya@yandex.ru"><svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12c0 1.1.9 2 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5z"/></svg>yaroshanastasya@yandex.ru</a>
-        <a href="https://t.me/faricejo" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M21.9 4.3 18.8 19c-.2 1-.8 1.3-1.7.8l-4.6-3.4-2.2 2.1c-.3.3-.5.5-1 .5l.3-4.7 8.6-7.8c.4-.3-.1-.5-.6-.2L7 13l-4.6-1.4c-1-.3-1-1 .2-1.5L20.5 3c.8-.3 1.6.2 1.4 1.3z"/></svg>Telegram</a>
-        <a href="https://hh.ru/resume/5a8b05d4ff0c7ad7dc0039ed1f423066654a45" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M4 5h2.4v5c.9-1 2-1.6 3.4-1.6 2.3 0 3.2 1.5 3.2 3.8V19h-2.4v-6.4c0-1.2-.5-2-1.6-2-1.5 0-2.6 1.2-2.6 3V19H4zm9.6 0H16v5c.9-1 2-1.6 3.4-1.6 2.3 0 3.2 1.5 3.2 3.8V19h-2.4v-6.4c0-1.2-.5-2-1.6-2-1.5 0-2.6 1.2-2.6 3V19h-2.4z"/></svg>hh.ru</a>
+      <figure class="portrait-gallery" aria-label="Галерея фотографий Анастасии Ярош">
+        <div class="portrait-stack">
+          <img class="portrait" data-depth="0" src="photo.jpg" alt="Деловой портрет Анастасии Ярош" width="760" height="946" fetchpriority="high">
+          <img class="portrait" data-depth="1" src="portfolio-portrait-city.jpg" alt="Анастасия Ярош на городской площади" width="840" height="1120" aria-hidden="true">
+          <img class="portrait" data-depth="2" src="portfolio-portrait-bridge.jpg" alt="Анастасия Ярош в цветочном платье у мостика" width="840" height="1120" aria-hidden="true">
+          <img class="portrait" data-depth="3" src="portfolio-portrait-sea.jpg" alt="Анастасия Ярош на камнях у моря" width="840" height="1120" aria-hidden="true">
+          <img class="portrait" data-depth="4" src="portfolio-portrait-field.jpg" alt="Анастасия Ярош на фоне зелёного поля" width="864" height="1120" aria-hidden="true">
+          <img class="portrait" data-depth="5" src="portfolio-portrait-river.jpg" alt="Анастасия Ярош у воды на фоне вечернего города" width="1120" height="746" aria-hidden="true">
+          <img class="portrait" data-depth="6" src="portfolio-portrait-holiday.jpg" alt="Анастасия Ярош рядом с новогодней ёлкой" width="630" height="1120" aria-hidden="true">
+          <img class="portrait" data-depth="7" src="portfolio-portrait-square.jpg" alt="Анастасия Ярош у памятника на площади" width="840" height="1120" aria-hidden="true">
+          <img class="portrait" data-depth="8" src="portfolio-portrait-meadow.jpg" alt="Анастасия Ярош на лугу под голубым небом" width="1120" height="735" aria-hidden="true">
+          <div class="portrait-controls" role="group" aria-label="Листать фотографии">
+            <button type="button" class="portrait-prev" aria-label="Предыдущая фотография"></button>
+            <span class="portrait-count" aria-hidden="true">1 / 9</span>
+            <button type="button" class="portrait-next" aria-label="Следующая фотография"></button>
+          </div>
+        </div>
+        <span class="visually-hidden portrait-announcement" role="status"></span>
+      </figure>
+    </header>
+
+    <section class="work" id="cases" aria-labelledby="projects-title">
+      <div class="wrap">
+        <div class="section-title">
+          <h2 id="projects-title">Проекты</h2>
+        </div>
+        <div class="projects">
+<details class="project" id="launch-coordinator">
+  <summary>
+    <span class="project-category">AI и управление проектами</span>
+    <div class="project-summary">
+      <h3>AI-координатор продуктовых запусков и спецпроектов</h3>
+      <p>Внедрила AI-координатора, который ведёт продуктовые запуски и спецпроекты от брифа до проверки готовности.</p>
+    </div>
+    <span class="project-toggle" aria-hidden="true"></span>
+  </summary>
+  <div class="project-body">
+    <div><h4>Как ставит задачи и считает сроки</h4><p>По брифу определяет, что нужно сделать и какая команда за это отвечает. Отсчитывает дедлайны от даты запуска с учётом длительности и зависимостей задач. Создаёт задачи в Jira с ответственными командами и сроками.</p></div>
+<div><h4>Что контролирует</h4><p>Следит за просрочками и показывает, какие следующие задачи под угрозой. Сверяет сайты и ботов с утверждёнными данными, ставит задачи на исправление и перепроверяет результат после закрытия.</p></div>
+<div><h4>На чём собран</h4><p>AI-агент разбирает бриф и сверяет материалы. Jira хранит задачи, сроки и статусы. Через Outlook координатор назначает встречи, когда командам нужно принять общее решение, и отправляет отчёт мне и руководителю.</p></div>
+<div><h4>Результат</h4><p>Запуски выходят в срок, срочных задач стало меньше, а расхождения в материалах ловим до выхода. У меня освободилось время, которое раньше уходило на напоминания, проверки и сбор отчётов.</p></div>
+    <p class="project-tools"><b>Инструменты</b> · Jira · Outlook</p>
+  </div>
+</details>
+<details class="project" id="support-agent">
+  <summary>
+    <span class="project-category">AI и поддержка</span>
+    <div class="project-summary">
+      <h3>AI-агент поддержки в Usedesk</h3>
+      <p>Внедрила AI-агента, который сам отвечает клиентам на типовые вопросы вне смены. Сложные обращения передаёт сотруднику поддержки.</p>
+    </div>
+    <span class="project-toggle" aria-hidden="true"></span>
+  </summary>
+  <div class="project-body">
+    <div><h4>Как работает</h4><p>Агент читает переписку, находит последний открытый вопрос и подбирает актуальные правила и похожие ответы по смыслу. По вопросам о баллах дополнительно сверяет чеки, начисления и заявки на вывод. На типовые вопросы агент отвечает клиенту сам. Если случай сложный или данных недостаточно, агент сообщает клиенту, что нужен сотрудник поддержки и что тот ответит в рабочее время. Для сотрудника агент оставляет в Usedesk внутреннюю сводку по обращению и черновик ответа.</p></div>
+<div><h4>На чём работает</h4><p>n8n запускает сценарий и обменивается данными с Usedesk через API. LLM формирует ответы и черновики на основе векторного поиска по базе знаний (RAG). История обращений и метрики хранятся в PostgreSQL. Доступ к данным программы мотивации открыт только на чтение.</p></div>
+<div><h4>Как контролирую качество</h4><p>Для базы знаний я обработала 33,8 тыс. обращений и 266 тыс. сообщений, разметила их по брендам и темам и отобрала удачные ответы. Качество ответов агента разбираю в Langfuse. По сложным обращениям сотрудник сверяет черновик с источниками перед ответом. Персональные данные в базу знаний не попадают.</p></div>
+<div><h4>Результат</h4><p>У поддержки стало меньше ручной работы: на типовые вопросы агент отвечает сам, а по сложным к началу смены в Usedesk уже есть сводка и черновик ответа. 54% обращений приходило во внерабочее время. За месяц после запуска, с сентября по октябрь 2026 года, CSI вырос с 75% до 83% в B2C и с 71% до 86% в программе мотивации.</p></div>
+    <p class="project-tools"><b>Инструменты</b> · LLM (Claude / Codex) · n8n · Usedesk API · Robobill · Python · PostgreSQL · RAG / embeddings · Langfuse</p>
+  </div>
+</details>
+<details class="project" id="fraud-monitoring">
+  <summary>
+    <span class="project-category">Контроль начислений</span>
+    <div class="project-summary">
+      <h3>Антифрод для программы мотивации</h3>
+      <p>Внедрила антифрод-систему, которая трижды в день проверяет операции участников программы мотивации и передаёт подозрительные случаи в поддержку.</p>
+    </div>
+    <span class="project-toggle" aria-hidden="true"></span>
+  </summary>
+  <div class="project-body">
+    <div><h4>Как находит подозрительные операции</h4><p>Правила задают границы обычной активности. Когда операции выходят за эти рамки, AI-агент смотрит историю продавца и проверяет, объясняется ли всплеск высокой активностью или есть признаки накрутки. Агент также перепроверяет продавцов, которых уже отмечали, и сам проверяет отдельные механики программы. Если остаются признаки накрутки, система отправляет уведомление в Telegram, а решение принимает поддержка.</p></div>
+<div><h4>На чём собрана</h4><p>Python и SQL задают базовые правила проверок, AI-агент разбирает отклонения и отдельные механики. Данные об операциях хранятся в PostgreSQL, уведомления приходят в Telegram.</p></div>
+<div><h4>Результат</h4><p>После запуска системы потери от накруток сократились в разы.</p></div>
+    <p class="project-tools"><b>Инструменты</b> · SQL / PostgreSQL · Python · Telegram-алерты</p>
+  </div>
+</details>
+<details class="project" id="retail-data">
+  <summary>
+    <span class="project-category">Инженерия данных</span>
+    <div class="project-summary">
+      <h3>Как мы связали чеки продавцов с отгрузками</h3>
+      <p>Нашла 722 тыс. связок между наборами данных. На этой базе аналитики оценили программу мотивации продавцов.</p>
+    </div>
+    <span class="project-toggle" aria-hidden="true"></span>
+  </summary>
+  <div class="project-body">
+    <div><h4>Что нужно было узнать</h4><p>Директора по маркетингу и продажам хотели понять, закупают ли точки с участниками программы больше остальных. От ответа зависело, продолжать ли программу и с каким бюджетом. Две предыдущие попытки оценки упёрлись в то, что сравнивать было не с чем: единого списка точек не было.</p></div>
+<div><h4>Почему адреса не сходились</h4><p>В двух системах были только ИНН и адрес свободным текстом. Один магазин мог быть записан по-разному, а продавцы переходили между магазинами. В одной части данных 1,04 млн записей соответствовали 7,8 тыс. адресов. Всего было около 1,16 млн записей из чеков и 7,2 млн строк отгрузок примерно по 18,5 тыс. точек.</p></div>
+<div><h4>Как устроила сверку</h4><p>На Python привожу адреса к единому виду и ищу их в ГАР (1,6 млн объектов), затем связываю записи по ИНН и адресной группе. Довела правила до девятой версии. Спорные совпадения отправляю на ручную проверку, а для оценки точности использую 164 размеченных адреса. Ночью обрабатываются только новые адреса. Результат идёт в PostgreSQL для BI, ошибки — в Telegram.</p></div>
+<div><h4>Что получили</h4><p>Распознали около 90% точек программы и 85% точек отгрузок. У большинства точек без пары не было участников программы. Аналитики представили оценку руководству. По итогам решили запустить индивидуальные планы продаж и протестировать новые механики. Сверка работает ежедневно.</p></div>
+    <p class="project-tools"><b>Инструменты</b> · Python · PostgreSQL · DuckDB · ГАР / ФИАС · Telegram-алерты · Claude</p>
+  </div>
+</details></div>
       </div>
-    </div>
-    <div class="photo"><img src="photo.jpg" alt="Анастасия Ярош" width="760" height="946"></div>
-  </div>
-</header>
+    </section>
 
-
-<section id="stack">
-  <div class="wrap">
-    <div class="sec-head"><h2>Стек</h2></div>
-    <div class="stack-grid">
-      <div class="sg"><span class="cl">AI и LLM</span><ul class="stack"><li>Claude / Claude API</li><li>ChatGPT</li><li>Claude Agent SDK</li><li>Codex</li><li>AssemblyAI</li><li>pyannoteAI</li></ul></div>
-      <div class="sg"><span class="cl">Автоматизация</span><ul class="stack"><li>n8n</li><li>Google Apps Script</li><li>Jira Automation</li><li>Botmother</li></ul></div>
-      <div class="sg"><span class="cl">Данные</span><ul class="stack"><li>SQL</li><li>PostgreSQL</li><li>Python</li><li>DuckDB</li><li>Google Sheets</li></ul></div>
-      <div class="sg"><span class="cl">Интеграции</span><ul class="stack"><li>REST API</li><li>Webhooks</li><li>Telegram Bot API</li><li>Mindbox</li><li>Usedesk</li><li>Robobill</li></ul></div>
-      <div class="sg"><span class="cl">BI и аналитика</span><ul class="stack"><li>Power BI</li><li>Looker Studio</li><li>Яндекс.Метрика</li></ul></div>
-      <div class="sg"><span class="cl">Процессы и документация</span><ul class="stack"><li>Jira (админ)</li><li>Confluence</li><li>Miro</li><li>Obsidian</li></ul></div>
-    </div>
-  </div>
-</section>
-
-<section id="cases">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2>Кейсы автоматизации</h2>
-      <p class="sec-note">Что было устроено вручную, какое решение я собрала и что это дало. Стек — в конце каждой карточки.</p>
-    </div>
-
-    <div class="cases">
-
-      <article class="case featured">
-        <div class="case-head">
-          <span class="tag">AI-агент · RAG · human-in-the-loop</span>
-          <h3>AI-агент черновиков ответов для службы поддержки</h3>
+    <section class="section wrap" id="stack" aria-labelledby="stack-title">
+      <h2 id="stack-title">Навыки и инструменты</h2>
+      <div class="tool-groups">
+        <div>
+          <h3>AI-агенты</h3>
+          <p>Поиск по базе знаний, вызов инструментов и структурированные ответы. Оценка качества на контрольных примерах.</p>
+          <p class="tool-stack">LLM API · RAG · JSON Schema · evals · Langfuse</p>
         </div>
-        <div class="case-body quad">
-          <div class="cb"><span class="cl">Было</span><p>Поддержка вручную отвечает на однотипные вопросы о программе мотивации и устройствах: чеки, начисления, вывод баллов, неисправности. Условия программы регулярно меняются, а старые шаблоны противоречат друг другу, поэтому ошибиться легко.</p><p style="margin-top:10px">По обращениям о программе мотивации сотрудникам приходилось перед ответом вручную выгружать чеки, механики и начисления участника, сопоставлять их, пересчитывать и разбираться, что произошло.</p><p style="margin-top:10px">Поддержка работает 5/2 с 10:00 до 19:00, поэтому по утрам, в понедельник после выходных, после праздников и во время отпусков сотрудников копились очереди обращений — и в эти периоды проседали метрики поддержки.</p></div>
-          <div class="cb"><span class="cl">Данные и база знаний</span><p>Обработала историю обращений: <span class="hl">33,8 тыс.</span> тикетов и 266 тыс. сообщений после очистки от служебных. Разметила их по брендам и темам, связала с оценками CSI как сигналом качества и отобрала эталонные ответы из свежих обращений по разным каналам. Собрала из этого методичку по процессам, библиотеку проверенных примеров тона и реестр «фактов, которые нужно перепроверять» — условий, которые меняются со временем. Правила программы мотивации регулярно обновлялись, поэтому база знаний обновлялась вместе с ними: агент опирается на актуальные условия, а не на устаревшие шаблоны и старые ответы.</p></div>
-          <div class="cb"><span class="cl">Как работает агент</span><p>Читает переписку целиком и находит последний нерешённый вопрос. Определяет бренд и процесс, через векторный поиск (RAG, embeddings) находит по смыслу нужный раздел методички, актуальные правила и самые похожие прошлые диалоги с хорошими оценками — даже если клиент написал сумбурно или другими словами — и ссылается на источник. По вопросам программы мотивации агент сам собирает данные участника в промо-системе (строго на чтение): чеки, механики, начисления и заявки на вывод. Затем сопоставляет их и прикладывает к заметке выгрузку со сводкой, так что сотруднику больше не нужно разбираться вручную. Оставляет сотруднику внутренний черновик: текст для клиента, источники, уверенность и что ещё проверить. Для интеграции собран workflow на n8n: получение обращений и запись внутреннего комментария через API Usedesk.</p><p style="margin-top:10px">Отдельно добилась, чтобы черновики звучали как ответы живых сотрудников: агент опирается на реальные ответы с хорошими оценками клиентов и соблюдает <span class="hl">тон и редполитику каждого бренда</span> — Plonq, ROQY, STELS и QWERTY.</p></div>
-          <div class="cb"><span class="cl">Контроль и качество</span><p>На этой итерации агент работает только как подсказка для сотрудника: черновик появляется во внутреннем комментарии, а клиенту всегда отвечает человек. Агент не обещает начисления или одобрения без подтверждённого факта, а персональные данные клиентов не попадают в базу знаний.</p></div>
+        <div>
+          <h3>Бизнес-анализ и внедрение</h3>
+          <p>Сбор требований, моделирование текущих и целевых процессов, критерии и сценарии приёмки.</p>
+          <p class="tool-stack">BPMN 2.0 · AS-IS / TO-BE · Jira Automation · Outlook</p>
         </div>
-        <div class="case-result">
-          <div><span class="cl">Результат</span><p>За месяц после запуска агента CSI вырос: в B2C — с <span class="hl">75% до 83%</span>, в программе мотивации — с <span class="hl">71% до 86%</span> (сентябрь → октябрь). Сотрудники больше не выгружают и не сверяют данные участника вручную: черновик в тоне бренда и сводка по чекам и начислениям уже ждут их в обращении. Агент готовит черновики в нерабочее время поддержки, чтобы к началу смены очередь была разобрана, а в рабочие часы подключается по запросу при высокой нагрузке.</p><p style="margin-top:10px">История обращений и метрики поддержки теперь регулярно выгружаются в <span class="hl">PostgreSQL</span>. На их основе в еженедельный отчёт отдела добавлена мини-аналитика по обращениям, а по истории работает векторный поиск: агент находит похожие обращения по смыслу, а не по ключевым словам.</p></div>
-          
+        <div>
+          <h3>Автоматизация и интеграции</h3>
+          <p>Проектирование и тестирование API, авторизация, пагинация и обработка лимитов запросов.</p>
+          <p class="tool-stack">n8n · REST API · вебхуки · OAuth 2.0 · Postman</p>
         </div>
-        <div class="case-next"><span class="cl">Запланировано на следующую итерацию</span><ul class="roadmap"><li>AI-агент для клиентов в нерабочее время поддержки: помогает сам, пока сотрудники не на смене</li></ul></div>
-        <ul class="stack"><li>LLM (Claude / Codex)</li><li>n8n</li><li>Usedesk API</li><li>Robobill</li><li>Python</li><li>PostgreSQL</li><li>RAG / embeddings</li></ul>
-      </article>
-
-      <article class="case featured kb-card">
-        <div class="case-head">
-          <span class="tag">Фундамент · база знаний</span>
-          <h3>Obsidian — общая память для моих AI-агентов</h3>
+        <div>
+          <h3>Надёжность и развёртывание</h3>
+          <p>Логи, уведомления о сбоях, безопасные повторные попытки и защита от дублей.</p>
+          <p class="tool-stack">Git · автотесты · Docker · CI/CD</p>
         </div>
-        <div class="case-body quad">
-          <div class="cb"><span class="cl">Что это</span><p>Obsidian — база знаний из связанных Markdown-файлов. В ней я веду всю рабочую документацию, и именно на неё опираются мои агенты: читают оттуда контекст перед работой и сами дописывают новое после. Поэтому знания не теряются в чатах и не зависят от конкретной нейросети.</p></div>
-          <div class="cb"><span class="cl">Что в ней лежит</span><p>Справочник людей с ролями и тем, как их имена искажаются в автоматических расшифровках; словарь терминов, брендов и продуктов; протоколы всех встреч с индексом и реестр проектов со статусами; методичка поддержки и реестр меняющихся правил программы мотивации; документация по ботам, промо-системе, Usedesk и CRM.</p></div>
-          <div class="cb"><span class="cl">Как используют агенты</span><p>Агент поддержки берёт из неё правила, тон брендов и проверенные примеры ответов. Агент протоколов перед расшифровкой подтягивает имена и термины, чтобы правильно распознать запись и не задавать лишних вопросов, а после встречи сам дописывает новых людей, решения и сроки в реестр проектов.</p></div>
-          <div class="cb"><span class="cl">Зачем так</span><p>Каждый следующий запуск точнее предыдущего: база пополняется сама. Знания остаются у команды в читаемом виде — их можно проверить, поправить руками и перенести в Confluence. А любой новый агент сразу получает полный контекст компании.</p></div>
+        <div>
+          <h3>Инженерия данных</h3>
+          <p>Нормализация и сверка данных из разных систем, проверка совпадений на размеченных примерах.</p>
+          <p class="tool-stack">Python · SQL</p>
         </div>
-        <ul class="stack"><li>Obsidian</li><li>Markdown</li><li>Claude Skills</li><li>Confluence</li><li>Google Drive sync</li></ul>
-      </article>
-
-      <article class="case featured">
-        <div class="case-head">
-          <span class="tag">AI-ассистент · Claude Skills · n8n</span>
-          <h3>Автоматические протоколы встреч: от процесса в Claude к Telegram-боту</h3>
+        <div>
+          <h3>BI и визуализация</h3>
+          <p>Моделирование данных, расчёт показателей и дашборды для команд.</p>
+          <p class="tool-stack">Power BI · DAX</p>
         </div>
-        <div class="case-body quad">
-          <div class="cb"><span class="cl">Было</span><p>Протоколы встреч почти не писались, а если писались — то вручную. Это занимало много времени, а на самой встрече приходилось конспектировать вместо того, чтобы полноценно участвовать в обсуждении. В итоге договорённости, решения и задачи забывались и терялись.</p></div>
-          <div class="cb"><span class="cl">Этап 1. Процесс в Claude</span><p>Собрала полный процесс на навыках Claude. Три раза в будний день агент проверяет календарь Outlook, находит прошедшие встречи без протокола и запись в Teams. Запись расшифровывается в TurboScribe, а непонятные фрагменты — повторно локальной моделью Whisper; говорящих помогают определить подсветка спикеров в видео и голосовые образцы коллег. Затем агент сначала сам ищет ответы в базе знаний Obsidian — кто есть кто, термины, проекты, прошлые встречи — и только то, что осталось непонятным, уточняет у меня: спикеров, цифры, ответственных. После этого пишет протокол по единому шаблону, а всё новое — людей, термины, решения и сроки — сам заносит обратно в Obsidian. PDF после подтверждения отправляется в чат встречи, задачи по запросу заводятся в Jira, статусы всех встреч ведутся в журнале.</p></div>
-          <div class="cb"><span class="cl">Этап 2. Перенос в Telegram</span><p>Чтобы протоколами могли пользоваться коллеги, начала переносить процесс в Telegram-бота на n8n. Боту отправляют запись, он расшифровывает её с разделением по спикерам и подтягивает из базы знаний имена и термины компании. Через Claude API бот задаёт уточняющие вопросы с таймкодом и отрывком записи, затем бот собирает PDF и предлагает разослать его участникам по таблице доступа.</p></div>
-          <div class="cb"><span class="cl">Принципы</span><p>Человек в контуре: протокол не пишется, пока не получены ответы на уточняющие вопросы, и ничего не отправляется без подтверждения. Встречи без записи агент не берёт и ничего не додумывает: если срок или ответственный не названы, так и пишет. Об ошибках бот сообщает сам.</p></div>
-        </div>
-        <div class="case-result">
-          <div><span class="cl">Результат</span><p>Протоколы всех встреч с записью готовятся в едином формате без ручной расшифровки, а решения и задачи сразу попадают в базу знаний в Obsidian и в Jira. В Telegram-боте протокол часовой встречи стоит около <span class="hl">$0,45</span> (расшифровка и LLM). Сейчас бот проходит тестирование.</p></div>
-        </div>
-        <div class="case-next"><span class="cl">Запланировано на следующую итерацию</span><ul class="roadmap"><li>Открыть бота для всего отдела, затем — для всей компании</li></ul></div>
-        <ul class="stack"><li>Claude Skills</li><li>Claude API</li><li>n8n</li><li>Telegram Bot API</li><li>AssemblyAI</li><li>pyannoteAI</li><li>TurboScribe</li><li>Whisper</li><li>Outlook / Teams</li><li>Jira</li><li>PDF.co</li></ul>
-      </article>
-
-
-      <article class="case featured">
-        <div class="case-head">
-          <span class="tag">Данные · пайплайн · запрос топ-менеджмента</span>
-          <h3>Сопоставление баз программы мотивации и отгрузок для оценки программы топ-менеджментом</h3>
-        </div>
-        <div class="case-body quad">
-          <div class="cb"><span class="cl">Зачем</span><p>Топ-менеджмент — директора по маркетингу и продажам — хотел понять, работает ли программа мотивации продавцов: закупают ли точки-участники больше остальных. От ответа зависели судьба программы и её бюджет. Две предыдущие попытки оценки — через финансы и через отгрузки — вывода не дали: без единой базы точек сравнивать было не с чем.</p></div>
-          <div class="cb"><span class="cl">Боли сопоставления</span><p>Общего идентификатора точки между системами нет — только ИНН и адрес свободной строкой. Одна и та же точка записана десятками способов: <span class="hl">1,04 млн</span> записей сводятся всего к 7,8 тыс. реальных адресов. Ошибки и разные форматы («д. 49а/2» и «дом 49а», «ул.» и «пр-кт», корпуса, район вместо города), а в программе участвуют продавцы, которые переходят между точками. Масштаб — ~1,16 млн записей из чеков и 7,2 млн строк отгрузок по ~18,5 тыс. точкам.</p></div>
-          <div class="cb"><span class="cl">Решение</span><p>Собрала пайплайн на Python: адреса нормализуются и ищутся в государственном адресном реестре ГАР (1,6 млн объектов), ключ точки — «ИНН + адресная группа». Цепочка правил доведена до 9-й версии, каждая только повышает точность. Спорные случаи уходят в очередь ручного разбора, а 164 адреса, размеченные вручную, служат эталоном для проверки качества. Кэш уже распознанных адресов позволяет каждую ночь обрабатывать только новые, результат пишется в витрины PostgreSQL для BI, о сбоях приходят алерты в Telegram.</p></div>
-          <div class="cb"><span class="cl">Результат</span><p>Точно распознано <span class="hl">~90%</span> точек программы мотивации и <span class="hl">~85%</span> точек отгрузок, найдено <span class="hl">722 тыс.</span> связок. Разобрала, почему покрытие не 100%: у большинства несовпавших точек просто нет участников программы, а не ошибка сопоставления. На этих данных аналитики защитили оценку программы перед топ-менеджментом, по итогам решили запускать индивидуальные планы продаж и тесты новых механик. Пайплайн работает ежедневно.</p></div>
-        </div>
-        <ul class="stack"><li>Python</li><li>PostgreSQL</li><li>DuckDB</li><li>ГАР / ФИАС</li><li>Telegram-алерты</li><li>Claude</li></ul>
-      </article>
-
-      <article class="case featured">
-        <div class="case-head">
-          <span class="tag">Генеративный AI · Event · интеграции</span>
-          <h3>ИИ-фотозона QWERTY: фото посетителя в стиле персонажей бренда</h3>
-        </div>
-        <div class="case-body quad">
-          <div class="cb"><span class="cl">Задача</span><p>Для стенда нового бренда QWERTY на выставке VCS 2026 нужна была механика, которая привлечёт посетителей и оставит у них что-то на память о бренде, — и при этом выдержит поток людей на стенде.</p></div>
-          <div class="cb"><span class="cl">Как устроено</span><p>Посетитель сканирует QR-код и попадает в Telegram-бота. Загружает своё фото, бот передаёт его в сервис генерации на собственном бэкенде через защищённый API-запрос, а в ответ получает готовое изображение — человека в стилистике персонажей бренда. Бот отправляет картинку, отмечает участие и пишет событие в таблицу и CRM.</p></div>
-          <div class="cb"><span class="cl">Чтобы ничего не ломалось</span><p>Запросы на генерацию идут через очередь, поэтому пиковый поток на стенде не роняет сервис. Если генерация не удалась, бот не теряет пользователя, а предлагает попробовать ещё раз. На выставке генерация была доступна один раз на человека, а все обращения логировались, чтобы видеть нагрузку и ошибки в реальном времени.</p></div>
-          <div class="cb"><span class="cl">Стилистика</span><p>Генерация настроена так, чтобы результат совпадал с визуальным стилем персонажей QWERTY, а не выглядел как случайный AI-фильтр. Каждая картинка — это узнаваемый контент бренда, которым посетители делятся сами.</p></div>
-        </div>
-        <div class="case-result">
-          <div><span class="cl">Результат</span><p>За два дня выставки — <span class="hl">более 2 000 генераций</span>. Фотозона была частью стенда вместе с играми, опросами по продуктам и ботом-помощником для промоутеров. После выставки генерацию оставили как постоянную функцию: она доступна в боте QWERTY без ограничения попыток и на сайте бренда.</p></div>
-        </div>
-        <ul class="stack"><li>Генерация изображений</li><li>Собственный бэкенд / REST API</li><li>Очередь задач</li><li>Botmother</li><li>Mindbox</li><li>Google Sheets</li></ul>
-      </article>
-
-
-
-
-      <article class="case featured">
-        <div class="case-head">
-          <span class="tag">Лидогенерация · интеграции</span>
-          <h3>Plonq Link: продавцы приводят покупателей в Telegram-бот бренда</h3>
-        </div>
-        <div class="case-body quad">
-          <div class="cb"><span class="cl">Задача</span><p>Наращивать базу покупателей в Telegram-боте бренда, через который работают поддержка, рассылки и повторные продажи, — дешевле, чем через рекламу. Самая короткая дорога к покупателю — продавец в точке, который и так общается с ним каждый день.</p></div>
-          <div class="cb"><span class="cl">Механика</span><p>Запустила программу внутри программы мотивации продавцов. Продавец показывает покупателю QR-код, тот переходит в бот и вводит ID продавца. За каждые 30 приглашённых продавец автоматически получает 1000 баллов. Засчитывается только первый переход, а подозрительные регистрации и искусственные переходы отсекаются.</p></div>
-          <div class="cb"><span class="cl">Как связано</span><p>Лендинг и личный кабинет продавца с прогресс-баром — в промо-системе, раздел с QR-кодом и ID — в боте программы мотивации. B2C-бот проверяет введённый ID через CRM и засчитывает приглашение продавцу, а промо-система начисляет баллы без ручной работы.</p></div>
-          <div class="cb"><span class="cl">Результат</span><p>Стоимость лида — <span class="hl">33 ₽</span> при средней рыночной цене от 50 до 300+ ₽. Больше половины пришедших покупателей остались в боте и получают поддержку и рассылки бренда.</p></div>
-        </div>
-        <ul class="stack"><li>Robobill</li><li>Botmother</li><li>Mindbox</li><li>QR / диплинки</li></ul>
-      </article>
-
-      <article class="case featured">
-        <div class="case-head">
-          <span class="tag">Аналитика · дашборды · мониторинг</span>
-          <h3>Система метрик отдела: дашборд для каждого направления и общий</h3>
-        </div>
-        <div class="case-body quad">
-          <div class="cb"><span class="cl">Было</span><p>Показатели поддержки, SMM, CRM, сайтов и работы с блогерами собирались вручную из разных источников и в разном виде. Увидеть, как идёт работа отдела в целом, было невозможно без долгой ручной сводки.</p></div>
-          <div class="cb"><span class="cl">Дашборды по направлениям</span><ul class="dir">
-<li><b>Поддержка</b> — SLA, CSI по B2C и программе мотивации, нагрузка и результаты по каждому сотруднику: неделя, месяц, полугодие.</li>
-<li><b>Инфлюенс-маркетинг</b> — работа с блогерами и результаты интеграций.</li>
-<li><b>CRM</b> — массовые и триггерные рассылки по всем брендам и каналам (email, Telegram, push, SMS), активная база, предотток и отток.</li>
-<li><b>Веб</b> — автовыгрузка Яндекс.Метрики по API: посещаемость, цели и UTM-метки по сайтам брендов и программы мотивации.</li>
-<li><b>SMM</b> — показатели соцсетей и Telegram-каналов брендов.</li>
-<li><b>Аналитика Telegram-чатов брендов</b> — ежедневные и недельные отчёты по обсуждениям.</li>
-<li><b>Антифрод программы мотивации</b> — проверка действий участников и алерты о подозрительной активности.</li>
-</ul></div>
-          <div class="cb"><span class="cl">Общий дашборд отдела</span><p>Ключевые метрики всех направлений собраны в одном месте, чтобы руководитель и команда видели, как идёт работа отдела в целом: где рост, где просадка и куда смотреть в первую очередь. Детали при этом остаются в дашбордах направлений.</p></div>
-          <div class="cb"><span class="cl">Связанные проекты</span><p>Аналитика Telegram-чатов брендов и антифрод-система программы мотивации выросли из системы метрик в отдельные автоматизированные проекты — подробнее в карточках ниже.</p></div>
-        </div>
-        <div class="case-result">
-          <div><span class="cl">Результат</span><p>Метрики собираются автоматически или полуавтоматически, у каждого направления свой дашборд, а общий показывает картину отдела целиком. Просадки и аномалии видно сразу, а подозрительная активность в программе мотивации без задержки попадает к поддержке.</p></div>
-        </div>
-        <ul class="stack"><li>Google Sheets / Apps Script</li><li>Looker Studio</li><li>Power BI</li><li>Яндекс.Метрика API</li><li>n8n</li><li>SQL / PostgreSQL</li></ul>
-      </article>
-
-    
-      <article class="case">
-        <div class="case-head">
-          <span class="tag">Аналитика · n8n</span>
-          <h3>Аналитика Telegram-чатов брендов</h3>
-        </div>
-        <div class="case-body">
-          <div class="cb"><span class="cl">Было</span><p>В чатах обсуждений Plonq, программы мотивации, QWERTY, ROQY и STELS каждый день идут сотни сообщений: вопросы, жалобы, отзывы о продуктах. Читать всё вручную невозможно, и важные сигналы терялись.</p></div>
-          <div class="cb"><span class="cl">Решение</span><p>Бот собирает сообщения из чатов, а workflow на n8n — отдельный для каждого бренда — каждый день в 18:00 готовит отчёт по обсуждениям. По понедельникам выходит недельный отчёт, который строится из дневных, а не пересчитывает все сообщения заново. Сырые сообщения хранятся три месяца, отчёты — бессрочно, из медиа сохраняются только метаданные.</p></div>
-          <div class="cb"><span class="cl">Эффект</span><p>Команда каждый день видит, что обсуждает аудитория каждого бренда, без ручного чтения чатов, а недельная динамика доступна в одном отчёте.</p></div>
-        </div>
-        <ul class="stack"><li>n8n</li><li>Telegram Bot API</li><li>Google Sheets</li></ul>
-      </article>
-
-      <article class="case">
-        <div class="case-head">
-          <span class="tag">Данные · мониторинг</span>
-          <h3>Антифрод-система программы мотивации</h3>
-        </div>
-        <div class="case-body">
-          <div class="cb"><span class="cl">Было</span><p>В программе мотивации продавцов встречаются схемы накрутки баллов. Поддержка находила их вручную и с опозданием, когда выплаты уже могли уйти.</p></div>
-          <div class="cb"><span class="cl">Решение</span><p>Выгрузки действий участников лежат в PostgreSQL, а правила антифрода анализируют их три раза в день. При подозрении на фрод в Telegram приходит алерт, а поддержка проверяет случай и при необходимости блокирует участника. Правила пополняются по известным схемам, которые собираем вместе с поддержкой.</p></div>
-          <div class="cb"><span class="cl">Эффект</span><p>Схемы фрода выявляются оперативно, поэтому подозрительные аккаунты вовремя блокируются или замораживаются, и компания не платит за накрутки. С запуском системы сумма потерь от фрода сократилась <span class="hl">в разы</span>.</p></div>
-        </div>
-        <ul class="stack"><li>SQL / PostgreSQL</li><li>Python</li><li>Telegram-алерты</li></ul>
-      </article>
-
-      <article class="case">
-        <div class="case-head">
-          <span class="tag">Процессы · Jira</span>
-          <h3>Рабочие процессы отдела в Jira</h3>
-        </div>
-        <div class="case-body">
-          <div class="cb"><p>Перевела отдел и смежные команды из Asana в Jira и настроила всё под нашу работу: автоматизации, workflow, формы, доски и календарь коммуникаций по брендам. Задачи раскладываются сами и больше не теряются, время на постановку и контроль сократилось в разы, а каждой команде — SMM, CRM, поддержке — удобно вести кросс-функциональные задачи и проекты в одном пространстве.</p></div>
-        </div>
-        <ul class="stack"><li>Jira Automation</li><li>Workflow</li><li>Формы</li><li>Plans</li></ul>
-      </article>
-
-    </div>
-    <p class="cases-note">Это далеко не все мои проекты — здесь собраны основные, о которых хочется рассказать подробнее. Об остальных с удовольствием расскажу на встрече.</p>
-  </div>
-</section>
-
-<section id="approach">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2>Как я работаю</h2>
-      <p class="sec-note">От разговора с командой до инструмента, которым пользуются каждый день.</p>
-    </div>
-    <ol class="steps">
-      <li><b>Разбираюсь в процессе</b><span>Говорю с людьми, которые делают работу руками, фиксирую шаги и боли в протоколах.</span></li>
-      <li><b>Нахожу рутину</b><span>Выбираю то, где автоматизация даст заметную экономию времени и меньше ошибок.</span></li>
-      <li><b>Собираю MVP скрыто</b><span>Тестирую на реальных данных так, чтобы не задеть живой процесс, и только потом подключаю пользователей.</span></li>
-      <li><b>Оставляю контроль человеку</b><span>Черновики вместо автоответов, очередь ручного разбора, алерты о сбоях, работа с данными только на чтение.</span></li>
-      <li><b>Документирую и обучаю</b><span>Схемы, инструкции и база знаний в Confluence, объясняю коллегам без технического шума.</span></li>
-      <li><b>Регулярно пересматриваю</b><span>Ежемесячное ревью: ошибки — в задачи, документация — в актуальное состояние.</span></li>
-    </ol>
-  </div>
-</section>
-
-
-<section id="experience">
-  <div class="wrap">
-    <div class="sec-head"><h2>Опыт работы</h2></div>
-    <div class="timeline">
-      <article class="job">
-        <div><div class="co">Plonq</div><div class="role">Проектный менеджер, отдел активаций</div><div class="period">июль 2025 — настоящее время</div></div>
-        <p>Отдел активаций в маркетинге международной мультибрендовой FMCG-компании. Веду маркетинговые проекты и запуски, автоматизирую процессы команды: боты, AI-ассистенты, дашборды и пайплайны данных.</p>
-      </article>
-      <article class="job">
-        <div><div class="co">Blue Swan PC</div><div class="role">Проектный менеджер</div><div class="period">август 2024 — июль 2025 · 1 год</div></div>
-        <p>За 10 месяцев выстроила ключевые процессы с нуля: отдел постпродажного сервиса, программа лояльности, оптимизация CRM для отдела продаж, система обучения сотрудников — <span class="hl">время адаптации сократилось на 40%</span>.</p>
-      </article>
-      <article class="job">
-        <div><div class="co">Paper Planes</div><div class="role">Стажёр бизнес-аналитик</div></div>
-        <p>Комплексный анализ рынков и компаний для проектов по оптимизации бизнес-процессов заказчиков.</p>
-      </article>
-    </div>
       </div>
-</section>
+    </section>
 
-<section>
-  <div class="wrap">
-    <div class="edu">
-      <div class="card">
-        <span class="num">ОБРАЗОВАНИЕ</span>
-        <ul class="chips">
-          <li class="main">Финансы и кредит — Университет «Синергия»</li>
-          <li>Курсы по работе с Claude — Anthropic Academy</li>
-          <li>Проектное управление — Plonq</li>
-          <li>Digital and Performance Marketing — CXL</li>
-          <li>Английский — Skyeng</li>
-          <li>Excel — Бруноям</li>
-          <li>Power BI — Бруноям</li>
-        </ul>
+    <section class="section experience" id="experience" aria-labelledby="experience-title">
+      <div class="wrap">
+        <h2 id="experience-title">Опыт работы</h2>
+        <p class="experience-total">2 года и 4 месяца в управлении проектами</p>
+        <div class="jobs">
+          <article class="job">
+            <div><h3>Plonq</h3><p class="role">Проектный менеджер в отделе активаций</p><p class="period">С июля 2025 года</p></div>
+            <p>Веду запуски брендов и автоматизирую работу отдела маркетинга. Собираю ботов, AI-ассистентов, дашборды и процессы обработки данных.</p>
+          </article>
+          <article class="job">
+            <div><h3>Blue Swan PC</h3><p class="role">Проектный менеджер</p><p class="period">Август 2024 — июль 2025</p></div>
+            <p>За десять месяцев выстроила работу послепродажного сервиса, запустила программу лояльности, настроила CRM для продаж и собрала обучение. Время адаптации новых сотрудников сократилось на 40%.</p>
+          </article>
+          <article class="job">
+            <div><h3>Paper Planes</h3><p class="role">Стажёр в бизнес-аналитике</p></div>
+            <p>Изучала рынки и компании для проектов по оптимизации процессов у клиентов.</p>
+          </article>
+        </div>
       </div>
-      <div class="card">
-        <span class="num">ЯЗЫКИ</span>
-        <ul class="langs">
-          <li>Английский <span>Upper-Intermediate (B2)</span></li>
-          <li>Русский <span>Родной</span></li>
-          <li>Украинский <span>Родной</span></li>
-        </ul>
+    </section>
+
+    <section class="section about" id="about" aria-labelledby="about-title">
+      <div class="wrap">
+        <div class="about-grid">
+          <h2 id="about-title">Обо мне</h2>
+          <div class="bio">
+            <p>Выросла в Донецке и с отличием окончила лицей с информационно-математическим уклоном. На программировании я привыкла разбирать большую задачу на шаги и искать место, где что-то пошло не так. Сейчас так же подхожу к рабочим процессам.</p>
+            <p>В Москву переехала учиться. В университете попробовала себя в управлении проектами: мне нравилось разбираться, как устроена работа команды, и убирать лишние шаги.</p>
+            <p>Сейчас совмещаю управление проектами с разработкой. Могу выяснить, почему у поддержки копится очередь, собрать агента для черновиков и вместе с командой проверить, помог ли он. Хочу дальше делать такие AI-инструменты для бизнеса.</p>
+          </div>
+        </div>
+        <div class="background-grid">
+          <div>
+            <h3>Образование</h3>
+            <p class="education-degree">Финансы и кредит</p>
+            <p class="education-provider">Университет «Синергия»</p>
+          </div>
+          <div>
+            <h3>Дополнительное обучение</h3>
+            <ul class="plain-list education-courses">
+              <li><strong>Работа с Claude</strong><span>Anthropic Academy</span></li>
+              <li><strong>Проектное управление</strong><span>Plonq</span></li>
+              <li><strong>Excel и Power BI</strong><span>Бруноям</span></li>
+              <li><strong>Digital and Performance Marketing</strong><span>CXL</span></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Языки</h3>
+            <ul class="plain-list">
+              <li><strong>Английский</strong> — B2 (Upper-Intermediate)<span class="education-provider">Обучение в Skyeng</span></li>
+              <li><strong>Русский и украинский</strong> — родные</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="contact" id="contact">
+    <div class="wrap">
+      <h2>Связаться со мной</h2>
+      <p>Если у вас есть задача для AI или автоматизации, напишите. Обсудим, с чего начать.</p>
+      <div class="contact-links">
+        <a href="https://t.me/faricejo" target="_blank" rel="noopener">Telegram</a>
+        <a href="mailto:yaroshanastasya@yandex.ru">yaroshanastasya@yandex.ru</a>
+        <a href="tel:+79525666325">+7 952 566-63-25</a>
+        <a href="https://hh.ru/resume/5a8b05d4ff0c7ad7dc0039ed1f423066654a45" target="_blank" rel="noopener">Резюме на hh.ru</a>
       </div>
     </div>
-  </div>
-</section>
+  </footer>
 
-<section id="about">
-  <div class="wrap">
-    <div class="bio">
-      <div>
-        <div class="sec-head"><h2>Биография</h2></div>
-        <blockquote>Моя сильная сторона — оптимизация и автоматизация процессов: превращаю рутину в работающие AI-инструменты.</blockquote>
-      </div>
-      <div>
-        <p>Я родилась и выросла в Донецке. Со школы проявляла технический склад ума и с отличием окончила лицей в группе с информационно-математическим уклоном. Программирование в те годы научило меня структурному мышлению, логике решения задач и вниманию к деталям — сегодня это основа моей работы с AI и автоматизацией.</p>
-        <p>После лицея я переехала в Москву учиться и в университете открыла для себя управление проектами: мне нравилось разбираться, как устроены процессы, и делать так, чтобы команды работали слаженнее. Уже тогда я начала совмещать аналитику и практику, получив первый опыт в роли PM.</p>
-        <p>Сегодня свою сильную сторону я вижу в оптимизации и автоматизации процессов. Опыт проектного менеджмента помогает быстро понять, как устроена работа команды и где теряется время, а технический бэкграунд — самой собрать решение: AI-агента, интеграцию, пайплайн данных или бота — и довести его до ежедневного использования. Хочу развиваться в создании AI-агентов и LLM-инструментов для бизнеса, работая в команде, где ценят измеримый результат.</p>
-      </div>
-    </div>
-  </div>
-</section>
+  <script>
+    const portraitGallery = document.querySelector(".portrait-gallery");
+    const portraits = [...portraitGallery.querySelectorAll(".portrait")];
+    const portraitCount = portraitGallery.querySelector(".portrait-count");
+    const portraitAnnouncement = portraitGallery.querySelector(".portrait-announcement");
+    let activePortrait = 0;
+    let touchOrigin;
 
-<div class="wrap">
-  <div class="cta">
-    <div>
-      <h2>Готова к новым проектам!</h2>
-      <p>Пишите, чтобы обсудить сотрудничество.</p>
-    </div>
-    <a class="btn" href="https://t.me/faricejo" target="_blank" rel="noopener">Написать в Telegram</a>
-  </div>
-</div>
+    function turnPortrait(direction) {
+      activePortrait = (activePortrait + direction + portraits.length) % portraits.length;
+      portraits.forEach((photo, index) => {
+        const depth = (index - activePortrait + portraits.length) % portraits.length;
+        photo.dataset.depth = depth;
+        photo.setAttribute("aria-hidden", depth !== 0);
+      });
+      const position = activePortrait + 1;
+      portraitCount.textContent = position + " / " + portraits.length;
+      portraitAnnouncement.textContent = position + " из " + portraits.length + ". " + portraits[activePortrait].alt;
+    }
 
-<footer>
-  <div class="wrap">© 2026 Анастасия Ярош · <a href="mailto:yaroshanastasya@yandex.ru">yaroshanastasya@yandex.ru</a></div>
-</footer>
+    portraitGallery.querySelector(".portrait-prev").addEventListener("click", () => turnPortrait(-1));
+    portraitGallery.querySelector(".portrait-next").addEventListener("click", () => turnPortrait(1));
+    portraitGallery.addEventListener("keydown", event => {
+      if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+        event.preventDefault();
+        turnPortrait(event.key === "ArrowLeft" ? -1 : 1);
+      }
+    });
+    portraitGallery.addEventListener("touchstart", event => {
+      touchOrigin = event.touches.length === 1 ? event.touches[0] : undefined;
+    }, { passive: true });
+    portraitGallery.addEventListener("touchend", event => {
+      if (!touchOrigin || event.touches.length) return;
+      const deltaX = event.changedTouches[0].clientX - touchOrigin.clientX;
+      const deltaY = event.changedTouches[0].clientY - touchOrigin.clientY;
+      touchOrigin = undefined;
+      if (Math.abs(deltaX) > 40 && Math.abs(deltaX) > Math.abs(deltaY)) {
+        turnPortrait(deltaX < 0 ? 1 : -1);
+      }
+    }, { passive: true });
+    portraitGallery.addEventListener("touchcancel", () => {
+      touchOrigin = undefined;
+    });
 
+    function openLinkedProject() {
+      const projectId = location.hash.slice(1);
+      const project = document.getElementById(projectId);
+      if (project instanceof HTMLDetailsElement) {
+        project.open = true;
+      }
+    }
+
+    addEventListener("hashchange", openLinkedProject);
+    openLinkedProject();
+  </script>
 </body>
 </html>
